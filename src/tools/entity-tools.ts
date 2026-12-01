@@ -26,7 +26,19 @@ export const entityTools: Tool[] = [
                 },
                 top: {
                     type: "number",
-                    description: "Maximum number of records to return (default: 10, max: 5000)",
+                    description: "Maximum number of records to return (default: 10, max: 5000). Cannot be combined with paging: when top is set no @odata.nextLink is returned.",
+                },
+                expand: {
+                    type: "string",
+                    description: 'Related records to include (e.g., "primarycontactid($select=fullname,emailaddress1)"). Nested options $select, $filter, $orderby, $top and $expand are supported inside parentheses, separated by ";".',
+                },
+                maxPageSize: {
+                    type: "number",
+                    description: "Page size for paging (sent as Prefer: odata.maxpagesize). Use instead of top. When more records exist the response includes @odata.nextLink.",
+                },
+                skiptoken: {
+                    type: "string",
+                    description: "Paging token for the next page: pass the full @odata.nextLink value from the previous response, or just its $skiptoken value. Repeat the same select, filter, orderby, expand and maxPageSize as the first request.",
                 },
             },
             required: ["entitySet"],
@@ -136,12 +148,15 @@ export async function handleEntityTools(
 }
 
 async function handleQueryEntities(args: any, apiClient: D365ApiClient): Promise<CallToolResult> {
-    const { entitySet, select, filter, orderby, top } = args;
+    const { entitySet, select, filter, orderby, top, expand, maxPageSize, skiptoken } = args;
     const result = await apiClient.queryEntities(entitySet, {
         select,
         filter,
         orderby,
         top,
+        expand,
+        maxPageSize,
+        skiptoken,
     });
 
     if (!result.success) {

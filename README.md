@@ -99,7 +99,7 @@ Or, if you need to use OAuth authentication (for protected servers):
 
 - **Generic Entity Operations**: Query, create, update, and delete any Dynamics 365 entity
 - **Schema Discovery**: Fetch entity metadata and available entity sets
-- **Flexible Querying**: Support for OData query parameters (select, filter, orderby, top, skip, expand)
+- **Flexible Querying**: Support for OData query parameters (select, filter, orderby, top, expand, paging via skiptoken)
 - **Custom OData Queries**: Execute direct OData queries for complex scenarios
 - **Function Execution**: Call Dynamics 365 functions and actions
 - **Authentication**: Secure OAuth 2.0 client credentials flow
@@ -434,12 +434,13 @@ Query entities with flexible filtering, sorting, and selection options.
 **Parameters:**
 
 - `entitySet` (string): The entity set name
-- `select` (array, optional): Fields to select
+- `select` (string, optional): Comma-separated fields to select
 - `filter` (string, optional): OData filter expression
 - `orderby` (string, optional): OData orderby expression
 - `top` (number, optional): Maximum number of records
-- `skip` (number, optional): Number of records to skip
-- `expand` (string, optional): Related entities to expand
+- `expand` (string, optional): Related entities to expand, e.g. `primarycontactid($select=fullname)`
+- `maxPageSize` (number, optional): Page size (use instead of `top`); the response includes `@odata.nextLink` when more records exist
+- `skiptoken` (string, optional): Pass the previous response's `@odata.nextLink` (or its `$skiptoken`) to fetch the next page. Repeat the same select/filter/orderby/expand/maxPageSize.
 
 **Example:**
 
@@ -611,7 +612,7 @@ contacts?$orderby=createdon desc
 ### Limiting Results
 
 ```
-contacts?$top=10&$skip=20
+contacts?$top=10
 ```
 
 ### Expanding Related Records

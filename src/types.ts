@@ -67,8 +67,9 @@ export interface D365QueryOptions {
   filter?: string;
   orderby?: string;
   top?: number;
-  skip?: number;
   expand?: string;
+  skiptoken?: string;
+  maxPageSize?: number;
 }
 
 export interface D365QueryResult {

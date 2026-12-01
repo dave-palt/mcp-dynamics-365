@@ -1,6 +1,6 @@
 import axios, { AxiosResponse } from "axios";
 import { D365AuthService } from "./auth.js";
-import { assertGuid, assertIdentifier, odataStringLiteral, parseSelect } from "./odata.js";
+import { assertGuid, assertIdentifier, odataStringLiteral, parseExpand, parseSelect, parseSkipToken } from "./odata.js";
 import {
   D365ApiResponse,
   D365AttributeMetadata,
@@ -308,6 +308,14 @@ export class D365ApiClient {
       const queryParams = this.buildQueryParams(options);
       const url = `${this.baseUrl}/api/data/v9.2/${assertIdentifier(entitySet, "entity set")}${queryParams}`;
 
+      if (options.maxPageSize) {
+        const pageSize = Math.trunc(Number(options.maxPageSize));
+        if (!Number.isFinite(pageSize) || pageSize < 1) {
+          throw new Error(`Invalid maxPageSize: '${options.maxPageSize}'`);
+        }
+        headers.Prefer = `odata.maxpagesize=${pageSize}`;
+      }
+
       const response = await axios.get(url, { headers });
 
       return {
@@ -514,12 +522,14 @@ export class D365ApiClient {
       params.push(`$top=${Number(options.top)}`);
     }
 
-    if (options.skip) {
-      params.push(`$skip=${Number(options.skip)}`);
+    const expand = parseExpand(options.expand);
+    if (expand) {
+      params.push(`$expand=${expand}`);
     }
 
-    if (options.expand) {
-      params.push(`$expand=${encodeURIComponent(options.expand)}`);
+    const skiptoken = parseSkipToken(options.skiptoken);
+    if (skiptoken) {
+      params.push(`$skiptoken=${skiptoken}`);
     }
 
     return params.length > 0 ? `?${params.join("&")}` : "";
