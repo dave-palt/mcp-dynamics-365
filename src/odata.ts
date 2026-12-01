@@ -21,3 +21,12 @@ export function assertGuid(value: string, label = "id"): string {
 export function odataStringLiteral(value: string): string {
   return encodeURIComponent(String(value).replace(/'/g, "''"));
 }
+
+/** Accept `select` as a comma-separated string or an array and return validated column names. */
+export function parseSelect(select: string | string[] | undefined): string[] | undefined {
+  if (select === undefined || select === null || select === "") return undefined;
+  const columns = (Array.isArray(select) ? select : String(select).split(","))
+    .map((c) => String(c).trim())
+    .filter((c) => c.length > 0);
+  return columns.length > 0 ? columns.map((c) => assertIdentifier(c, "column")) : undefined;
+}

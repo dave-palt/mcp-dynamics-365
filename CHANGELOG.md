@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Validate entity set names, column names and record ids, and escape entity/attribute names, before building Dynamics 365 request URLs
 
+### Fixed
+
+- `select` on `query_entities` and `get_entity` now works with the comma-separated string the tool schema advertises (previously failed with `select.join is not a function`)
+
 ## [2.1.0] - 2025-08-04
 
 ### Authentication (High Priority)

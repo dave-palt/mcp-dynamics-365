@@ -63,7 +63,7 @@ export interface D365DetailedAttributeMetadata extends D365AttributeMetadata {
 }
 
 export interface D365QueryOptions {
-  select?: string[];
+  select?: string | string[];
   filter?: string;
   orderby?: string;
   top?: number;

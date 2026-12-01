@@ -1,6 +1,6 @@
 import axios, { AxiosResponse } from "axios";
 import { D365AuthService } from "./auth.js";
-import { assertGuid, assertIdentifier, odataStringLiteral } from "./odata.js";
+import { assertGuid, assertIdentifier, odataStringLiteral, parseSelect } from "./odata.js";
 import {
   D365ApiResponse,
   D365AttributeMetadata,
@@ -329,11 +329,12 @@ export class D365ApiClient {
   async getEntity(
     entitySet: string,
     id: string,
-    select?: string[]
+    select?: string | string[]
   ): Promise<D365ApiResponse<any>> {
     try {
       const headers = await this.authService.getAuthHeaders();
-      const selectParam = select ? `?$select=${select.map((c) => assertIdentifier(c, "column")).join(",")}` : "";
+      const columns = parseSelect(select);
+      const selectParam = columns ? `?$select=${columns.join(",")}` : "";
       const url = `${this.baseUrl}/api/data/v9.2/${assertIdentifier(entitySet, "entity set")}(${assertGuid(id)})${selectParam}`;
 
       const response = await axios.get(url, { headers });
@@ -496,8 +497,9 @@ export class D365ApiClient {
   private buildQueryParams(options: D365QueryOptions): string {
     const params: string[] = [];
 
-    if (options.select) {
-      params.push(`$select=${options.select.map((c) => assertIdentifier(c, "column")).join(",")}`);
+    const columns = parseSelect(options.select);
+    if (columns) {
+      params.push(`$select=${columns.join(",")}`);
     }
 
     if (options.filter) {
