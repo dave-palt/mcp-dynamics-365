@@ -519,7 +519,11 @@ export class D365ApiClient {
     }
 
     if (options.top) {
-      params.push(`$top=${Number(options.top)}`);
+      const top = Number(options.top);
+      if (!Number.isInteger(top) || top < 1) {
+        throw new Error(`Invalid top: '${options.top}'`);
+      }
+      params.push(`$top=${top}`);
     }
 
     const expand = parseExpand(options.expand);
