@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Updated dependencies to fix known advisories (`@modelcontextprotocol/sdk` 1.32.2, `axios` 1.21.1, `express` 5.3.0, `jsonwebtoken` 9.0.3)
+- Validate entity set names, column names and record ids, and escape entity/attribute names, before building Dynamics 365 request URLs
+
+### Added
+
+- `query_entities` now exposes `expand`, `maxPageSize` and `skiptoken` (paging via `@odata.nextLink`). The unsupported `$skip` option was removed.
+
+### Fixed
+
+- `select` on `query_entities` and `get_entity` now works with the comma-separated string the tool schema advertises (previously failed with `select.join is not a function`)
 
 ### Changed
 
