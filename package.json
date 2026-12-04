@@ -21,7 +21,7 @@
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "test": "node tests/unit/test-server.js && node tests/unit/test-odata.js",
+    "test": "node tests/unit/test-server.js && node tests/unit/test-odata.js && node tests/unit/test-token-validator.js",
     "test:read-tools": "pnpm run build && node tests/integration/test-read-tools.js",
     "test:http": "pnpm run build && node tests/integration/test-streamable-http.js",
     "convert-icon": "npx sharp-cli -i vscode-extension/images/icon.svg -o vscode-extension/images/icon.png resize 128 128",
@@ -70,14 +70,12 @@
     "dotenv": "^16.6.1",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "jwk-to-pem": "^2.0.7",
     "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/jwk-to-pem": "^2.0.3",
     "@types/node": "^22.0.0",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
