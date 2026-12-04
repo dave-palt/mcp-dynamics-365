@@ -1,6 +1,6 @@
 import axios from 'axios';
 import jwt, { JwtPayload } from 'jsonwebtoken';
-import jwkToPem from 'jwk-to-pem';
+import { createPublicKey } from 'crypto';
 
 // Cache interface for storing requests with expiry
 interface CacheEntry {
@@ -58,9 +58,9 @@ export async function validateAccessToken(token: string, flow: string, options: 
             const keys = jwksData.keys || [];
             const jwk = keys.find((k: any) => k.kid === kid);
             if (!jwk) return { valid: false, reason: 'No matching JWK found for kid' };
-            const pem = jwkToPem(jwk);
+            const publicKey = createPublicKey({ key: jwk, format: 'jwk' });
             // Verify JWT signature
-            const payload = jwt.verify(token, pem, { algorithms: ['RS256'] }) as JwtPayload;
+            const payload = jwt.verify(token, publicKey, { algorithms: ['RS256'] }) as JwtPayload;
             // Check expiry
             if (payload.exp && Date.now() / 1000 > payload.exp) return { valid: false, reason: 'Token expired' };
             // Check audience

@@ -27,7 +27,7 @@ async function testStreamableHttpTransport() {
   try {
     // Start the server process
     console.log(`🔧 Starting server on port ${port}...`);
-    const serverScript = join(__dirname, "dist", "index.js");
+    const serverScript = join(__dirname, "..", "..", "dist", "index.js");
     serverProcess = spawn(
       "node",
       [serverScript, "--transport=http", "--host=localhost", `--port=${port}`],

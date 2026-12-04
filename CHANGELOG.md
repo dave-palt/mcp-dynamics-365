@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Updated dependencies to fix known advisories (`@modelcontextprotocol/sdk` 1.32.2, `axios` 1.21.1, `express` 5.3.0, `jsonwebtoken` 9.0.3)
+- Removed `jwk-to-pem` (and its vulnerable `elliptic` dependency); JWKS keys are now imported with Node's built-in `crypto.createPublicKey`
+- Override `cross-spawn` to >=7.1.0 and upgrade `zod` to 4.x (direct dependency) to clear the remaining critical/high advisories
 - Validate entity set names, column names and record ids, and escape entity/attribute names, before building Dynamics 365 request URLs
 
 ### Added
@@ -18,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `top` must be a positive integer (previously a non-numeric value was sent to Dynamics as `NaN`)
 - `select` on `query_entities` and `get_entity` now works with the comma-separated string the tool schema advertises (previously failed with `select.join is not a function`)
 
 ### Changed

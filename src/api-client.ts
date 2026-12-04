@@ -304,9 +304,9 @@ export class D365ApiClient {
     options: D365QueryOptions = {}
   ): Promise<D365ApiResponse<D365QueryResult>> {
     try {
-      const headers = await this.authService.getAuthHeaders();
       const queryParams = this.buildQueryParams(options);
       const url = `${this.baseUrl}/api/data/v9.2/${assertIdentifier(entitySet, "entity set")}${queryParams}`;
+      const headers = await this.authService.getAuthHeaders();
 
       if (options.maxPageSize) {
         const pageSize = Math.trunc(Number(options.maxPageSize));
@@ -340,10 +340,10 @@ export class D365ApiClient {
     select?: string | string[]
   ): Promise<D365ApiResponse<any>> {
     try {
-      const headers = await this.authService.getAuthHeaders();
       const columns = parseSelect(select);
       const selectParam = columns ? `?$select=${columns.join(",")}` : "";
       const url = `${this.baseUrl}/api/data/v9.2/${assertIdentifier(entitySet, "entity set")}(${assertGuid(id)})${selectParam}`;
+      const headers = await this.authService.getAuthHeaders();
 
       const response = await axios.get(url, { headers });
 
@@ -368,8 +368,8 @@ export class D365ApiClient {
     data: Record<string, any>
   ): Promise<D365ApiResponse<any>> {
     try {
-      const headers = await this.authService.getAuthHeaders();
       const url = `${this.baseUrl}/api/data/v9.2/${assertIdentifier(entitySet, "entity set")}`;
+      const headers = await this.authService.getAuthHeaders();
 
       const response = await axios.post(url, data, { headers });
 
@@ -395,8 +395,8 @@ export class D365ApiClient {
     data: Record<string, any>
   ): Promise<D365ApiResponse<any>> {
     try {
-      const headers = await this.authService.getAuthHeaders();
       const url = `${this.baseUrl}/api/data/v9.2/${assertIdentifier(entitySet, "entity set")}(${assertGuid(id)})`;
+      const headers = await this.authService.getAuthHeaders();
 
       const response = await axios.patch(url, data, { headers });
 
@@ -421,8 +421,8 @@ export class D365ApiClient {
     id: string
   ): Promise<D365ApiResponse<any>> {
     try {
-      const headers = await this.authService.getAuthHeaders();
       const url = `${this.baseUrl}/api/data/v9.2/${assertIdentifier(entitySet, "entity set")}(${assertGuid(id)})`;
+      const headers = await this.authService.getAuthHeaders();
 
       const response = await axios.delete(url, { headers });
 
@@ -519,7 +519,11 @@ export class D365ApiClient {
     }
 
     if (options.top) {
-      params.push(`$top=${Number(options.top)}`);
+      const top = Number(options.top);
+      if (!Number.isInteger(top) || top < 1) {
+        throw new Error(`Invalid top: '${options.top}'`);
+      }
+      params.push(`$top=${top}`);
     }
 
     const expand = parseExpand(options.expand);
