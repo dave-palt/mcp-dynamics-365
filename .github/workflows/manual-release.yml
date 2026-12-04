@@ -27,6 +27,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     environment: release
+    permissions:
+      contents: write
+      id-token: write # npm trusted publishing (OIDC)
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -37,7 +40,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "22"
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -65,11 +67,13 @@ jobs:
       - name: Run tests
         run: pnpm run test
 
-      - name: Publish to NPM
+      - name: Update npm (trusted publishing needs npm >= 11.5.1)
         if: ${{ github.event.inputs.publish_npm == 'true' }}
-        run: npm publish --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm install -g npm@latest
+
+      - name: Publish to NPM (trusted publishing, no token)
+        if: ${{ github.event.inputs.publish_npm == 'true' }}
+        run: npm publish
 
       - name: Compile and publish VS Code extension
         if: ${{ github.event.inputs.publish_vscode == 'true' }}
