@@ -36,9 +36,9 @@ export async function startHttpTransport(
     );
 
     if (oauthEnabled) {
-        console.log('MCP HTTP server: OAuth authentication ENABLED');
+        console.error('MCP HTTP server: OAuth authentication ENABLED');
     } else {
-        console.log('MCP HTTP server: OAuth authentication DISABLED');
+        console.error('MCP HTTP server: OAuth authentication DISABLED');
     }
 
     // Conditionally add MCP OAuth authentication middleware

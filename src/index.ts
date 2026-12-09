@@ -80,14 +80,14 @@ Environment Variables Required:
       process.exit(0);
     }
 
-    console.log("Starting Dynamics 365 MCP Server...", transport);
+    console.error("Starting Dynamics 365 MCP Server...", transport);
     const server = new D365MCPServer();
     await server.run(transport, port, host);
 
     if (transport === 'stdio') {
-      console.log("Dynamics 365 MCP Server is running on stdio transport");
+      console.error("Dynamics 365 MCP Server is running on stdio transport");
     } else {
-      console.log(`Dynamics 365 MCP Server is running on HTTP transport at http://${host}:${port}`);
+      console.error(`Dynamics 365 MCP Server is running on HTTP transport at http://${host}:${port}`);
     }
   } catch (error: any) {
     console.error("Failed to start server:", error.message);

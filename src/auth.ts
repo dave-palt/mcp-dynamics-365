@@ -45,7 +45,7 @@ export class D365AuthService {
         expires_at: Date.now() + response.data.expires_in * 1000,
       };
 
-      console.log("Successfully authenticated with Dynamics 365");
+      console.error("Successfully authenticated with Dynamics 365");
     } catch (error: any) {
       console.error(
         "Authentication failed:",

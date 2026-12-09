@@ -262,7 +262,7 @@ export class D365ApiClient {
       };
     } catch (error: any) {
       // If the above fails, fall back to common entities
-      console.log(
+      console.error(
         "EntityDefinitions query failed, falling back to common entities"
       );
       const commonEntities = [
